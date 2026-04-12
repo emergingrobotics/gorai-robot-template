@@ -1,0 +1,17 @@
+{
+  "version": "2",
+  "robot": {
+    "name": "my-robot",
+    "description": "My GoRAI robot"
+  },
+  "nats": {
+    "embedded": true,
+    "url": "nats://localhost:4222"
+  },
+  "dashboard": {
+    "enabled": true,
+    "listen": ":8080"
+  },
+  "components": [],
+  "services": []
+}
