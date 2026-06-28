@@ -13,5 +13,8 @@
     "listen": ":8080"
   },
   "components": [],
-  "services": []
+  "services": [],
+  "discovery": {
+    "enabled": false
+  }
 }

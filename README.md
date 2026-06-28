@@ -2,6 +2,8 @@
 
 A [GoRAI](https://gorai.dev) robot project.
 
+> **New here?** A GoRAI robot is a set of **capabilities on a NATS mesh** — sensors are *resources* you read, actuators are *tools* you call (the capability model AI agents get from MCP, delivered natively over NATS — NCP, the NATS Capability Protocol). This project defines your **base robot**. Flip on the `discovery` toggle in `robot.json` and it will adopt tools and resources from other platforms at runtime, becoming one logical **Composite Robot** that can span many machines. See **[VISION.md](../gorai/VISION.md)**.
+
 ## Quick Start
 
 1. Click **"Use this template"** on GitHub (or clone this repo)
@@ -20,11 +22,27 @@ make build       # Build standalone binary
 ```
 .
 ├── main.go          # Entrypoint -- blank imports are the component manifest
-├── robot.json       # Robot Definition Language (RDL) configuration
-├── components/      # Your custom components (local Go packages)
-├── services/        # Your custom services (local Go packages)
+├── robot.json       # RDL: your base robot + optional discovery toggle
+├── components/      # Custom components -- sensors expose resources to read
+├── services/        # Custom services/behaviors -- actuators expose tools to call
 └── Makefile         # Build, run, test, validate, deploy targets
 ```
+
+## Base Robot vs. Composite Robot
+
+`robot.json` defines your **base robot** — exactly the components and services the
+CLI builds into the binary. To let this robot also use tools and resources hosted
+on *other* platforms (other binaries, any language, sharing the same NATS), turn on
+discovery:
+
+```json
+"discovery": { "enabled": true }
+```
+
+Off (the default), you get exactly the robot you declared. On, the robot adopts
+capabilities it discovers on the mesh — but only ones it is authorized to see:
+a part must hold valid credentials for this robot's NATS account to join. See the
+[RDL discovery spec](https://gorai.dev/docs/rdl) and [VISION.md](../gorai/VISION.md).
 
 ## Adding Components
 
@@ -41,7 +59,7 @@ gorai component add github.com/emergingrobotics/gorai-picarx
 # 2. Add blank import to main.go: _ "my-robot/components/my-sensor"
 ```
 
-## Deploying to Raspberry Pi
+## Deploying to a Linux host (Raspberry Pi/Orange Pi/etc)
 
 ```bash
 # Cross-compile and deploy
