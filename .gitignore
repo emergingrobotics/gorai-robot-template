@@ -3,3 +3,6 @@
 *~
 bin/
 vendor/
+
+# Built binaries
+/my-robot
